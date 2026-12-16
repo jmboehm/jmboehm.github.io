@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><meta name="description" content="Johannes Boehm · Trade and the Origins of the Territorial State. An interactive, thirty-minute seminar.">
+  <title>Trade and the Origins of the Territorial State · Johannes Boehm</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23080f18' stroke='%23e5ba76' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23e5ba76'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="style.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="data/maps.js"></script><script defer src="data/territory.js"></script><script defer src="data/content.js"></script>
+  <script defer src="data/historical-states.js"></script>
+  <script defer src="data/steps.js"></script>
+  <script defer src="data/speaker-notes.js"></script><script defer src="notes.js"></script>
+  <script defer src="maps.js"></script><script defer src="visuals.js"></script><script defer src="fit-summary.js"></script>
+  <script defer src="presenter.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main id="presentation" aria-label="Seminar presentation">
+  <img class="title-painting" src="assets/turner-slave-ship.png" alt="" fetchpriority="high">
+  <canvas id="atlas" width="1600" height="900" aria-label="Interactive map of coin circulation and territorial choice"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <header class="masthead"><a class="brand" href="#1"><span class="coin-mark" aria-hidden="true">◉</span> TRADE &amp; THE TERRITORIAL STATE</a><nav aria-label="Presentation tools"><button id="contentsBtn">Contents <span>☰</span></button><button id="notesBtn" title="Show notes here (N)">Notes</button><button id="presenterWindowBtn" title="Open presenter notes in a separate window (P)" aria-keyshortcuts="p">Presenter <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 3H2v11h11V9M7 9l7-7M9 2h5v5"/></svg></button><button id="fullscreenBtn" aria-label="Full screen">⛶</button></nav></header>
+  <aside id="chapterRail" aria-label="Chapters"></aside>
+  <section id="copy" aria-live="polite"></section>
+  <section id="visual" aria-label="Slide visualization"></section>
+  <figure class="kara-map">
+    <img src="assets/kara-2020-fig-2.png" width="1698" height="1578" alt="Shading shows the reconstructed extent of the Piast state around Gniezno between the Oder and Vistula. Dots mark strongholds.">
+    <figcaption><span>Poland, ca. 960</span><cite>Kara (2020), Fig. 2</cite></figcaption>
+  </figure>
+  <div id="mapHeading"></div><div id="mapControls"></div><div id="mapLegend"></div><div id="tooltip" role="status"></div>
+  <footer class="transport"><div class="nav-buttons"><button id="prev" aria-label="Previous slide">←</button><span id="slideNumber"></span><button id="next" aria-label="Next slide">→</button></div><div class="time-track" aria-label="Planned talk progress"><i id="progress"></i></div><span id="elapsed">00:00</span><span class="duration">/ 30:00</span><button id="clockBtn">Start clock</button><button id="motionBtn" aria-pressed="false" aria-label="Pause visual motion">Ⅱ</button></footer>
+</main>
+<dialog id="contents"><header><div><p class="eyebrow">JOHANNES BOEHM · 30 MINUTES</p><h2>Trade and the Origins<br>of the Territorial State</h2></div><button data-close="contents" aria-label="Close contents">×</button></header><div id="contentsList"></div><footer>← → or Space: next / previous · N: notes · F: full screen · O: contents<br><a href="transcript.md">Timed transcript</a> · <a href="README.md">Instructions</a> · <button id="presenterBtn">Open presenter window</button></footer></dialog>
+<dialog id="notes">
+  <header><div><p id="noteTiming" class="eyebrow"></p><h2 id="noteTitle"></h2></div><button data-close="notes" aria-label="Close notes">×</button></header>
+  <div id="noteText"></div>
+  <footer><button id="notesWindowBtn">Open presenter window · P</button><div class="note-tools"></div></footer>
+</dialog>
+<dialog id="popupHelp"><header><h2>Presenter notes</h2><button data-close="popupHelp" aria-label="Close">×</button></header><p>Your browser blocked the notes window. Allow pop-ups for this page, then press P again.</p></dialog>
+<template id="speakerView">
+  <header>
+    <div class="speaker-timing">
+      <span id="presenterCue"></span>
+      <span id="presenterStatus" role="status"></span>
+      <time id="presenterClock">00:00</time>
+    </div>
+    <h1 id="presenterTitle"></h1>
+  </header>
+  <main id="presenterText" aria-live="polite" tabindex="0"></main>
+  <footer>
+    <button data-command="prev" title="Previous slide (←)">← Previous</button>
+    <button data-command="next" title="Next slide (→)">Next →</button>
+    <span id="presenterNext"></span>
+    <div class="note-tools"></div>
+    <button data-command="clock">Start clock</button>
+  </footer>
+</template>
+<dialog id="results"><header><div><p class="eyebrow">REDUCED-FORM RESULTS</p><h2 id="resultTitle"></h2></div><button data-close="results" aria-label="Close results">×</button></header><div id="resultBody"></div></dialog>
+<noscript><p>This presentation uses JavaScript. <a href="transcript.md">Read the timed transcript.</a></p></noscript>
+</body>
+</html>
